@@ -1,0 +1,29 @@
+{
+  "id": "FEAT-002",
+  "type": "feat",
+  "description": "Implement the calendar interface with period logging, cycle prediction display, and symptom tracking. This is the core user-facing feature where users log period start/end dates, flow intensity, and symptoms per day.",
+  "status": "pending",
+  "steps": [
+    "Create app/components/Calendar.tsx as a 'use client' component: monthly calendar grid showing days, navigation between months (prev/next), visual indicators for period days (color-coded by flow intensity), predicted period days shown in a visually distinct style (e.g., dashed border or lighter shade)",
+    "Create app/components/DayModal.tsx as a 'use client' component: modal/dialog that opens when clicking a calendar day, allows user to mark as period day, select flow intensity (light/medium/heavy via radio buttons or segmented control), select symptoms from predefined list (cramps, mood changes, headache, bloating, fatigue) with checkboxes, add custom symptom via text input, save/delete day entry",
+    "Create app/components/CycleSummary.tsx: display current/recent cycle info below calendar - current cycle day count, average cycle length, next predicted period start date. Only show predictions after 2+ logged cycles.",
+    "Wire up Calendar to localStorage via the storage utilities from FEAT-001. When a user logs days, create/update Cycle entries. Auto-detect cycle boundaries (a new cycle starts when there's a gap of 2+ days without period logging after a period ends).",
+    "Implement prediction logic integration: after 2+ completed cycles, calculate average cycle length and display predicted next period dates on the calendar with distinct styling (different background color, dashed border, or icon indicator)",
+    "Ensure all components use semantic HTML (<section>, <article> for day entries, <button> for interactive elements, proper <label> for form inputs) and responsive Tailwind classes (grid adapts to mobile/tablet/desktop)"
+  ],
+  "acceptance_criteria": [
+    "npm run build succeeds",
+    "Calendar displays a monthly grid with day numbers",
+    "Clicking a day opens a modal to log flow and symptoms",
+    "Period days are visually highlighted on the calendar by flow intensity",
+    "Predicted days appear visually distinct after 2+ cycles are logged",
+    "Symptom options include: cramps, mood changes, headache, bloating, fatigue, plus custom entry",
+    "All data persists in localStorage",
+    "Calendar is responsive (stacks or adapts on mobile screens)"
+  ],
+  "verification": [
+    "Run npm run build and confirm successful compilation"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

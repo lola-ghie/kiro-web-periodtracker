@@ -1,0 +1,23 @@
+{
+  "project_type": "Next.js 16 App Router with React 19, TypeScript, Tailwind CSS v4",
+  "language": "TypeScript",
+  "build_system": "npm with Next.js CLI (next build)",
+  "test_framework": "None configured - build verification only",
+  "build_command": "npm run build",
+  "test_command": "npm run build",
+  "verification_instructions": "Run npm run build and confirm successful compilation with no TypeScript errors",
+  "snapshot_or_generated_files": null,
+  "setup_instructions": "cd /projects/sandbox/kiro-web-periodtracker && npm install",
+  "environment_constraints": "OPEN_INTERNET - full npm access available. Node.js v22. No test framework configured - rely on build verification.",
+  "contribution_requirements": "AGENTS.md says Next.js 16 may have breaking changes from training data. Use responsive Tailwind CSS utility classes. Use Semantic HTML for all layout sections.",
+  "key_patterns": "App Router structure (app/ directory), Tailwind CSS v4 with @import 'tailwindcss' and @theme inline, path alias @/* maps to project root, Geist font variables, dark mode support via prefers-color-scheme",
+  "relevant_files": [
+    "app/page.tsx",
+    "app/layout.tsx",
+    "app/globals.css",
+    "package.json",
+    "tsconfig.json",
+    "postcss.config.mjs"
+  ],
+  "directory_structure": "app/ - Next.js app router pages and layouts, public/ - static assets, root - config files (tsconfig, eslint, postcss, next.config)"
+}

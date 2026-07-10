@@ -1,0 +1,7 @@
+{
+  "task_id": "task-period-tracker",
+  "task_description": "Build a period tracker web application with calendar interface, cycle prediction, symptom tracking, health advice from trusted medical sources, irregularity detection with questionnaire, PDF report generation, and long-term data visualization dashboard",
+  "status": "in_progress",
+  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003", "FEAT-004"],
+  "blocked_reason": null
+}
