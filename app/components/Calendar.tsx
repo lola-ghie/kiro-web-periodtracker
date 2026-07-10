@@ -27,15 +27,21 @@ function formatDateString(year: number, month: number, day: number): string {
 /**
  * Given a flat list of CycleDays, organize them into Cycles.
  * A new cycle starts when there is a gap of 2+ days without period logging.
+ * If existingCycles are provided, reuse IDs from cycles whose date ranges
+ * overlap with the newly computed cycles to maintain ID stability.
  */
-function organizeDaysIntoCycles(days: CycleDay[]): Cycle[] {
+function organizeDaysIntoCycles(
+  days: CycleDay[],
+  existingCycles: Cycle[] = []
+): Cycle[] {
   if (days.length === 0) return [];
 
   const sorted = [...days].sort(
     (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()
   );
 
-  const cycles: Cycle[] = [];
+  const rawCycles: { startDate: string; endDate: string; days: CycleDay[] }[] =
+    [];
   let currentDays: CycleDay[] = [sorted[0]];
 
   for (let i = 1; i < sorted.length; i++) {
@@ -47,8 +53,7 @@ function organizeDaysIntoCycles(days: CycleDay[]): Cycle[] {
 
     if (diffDays > 2) {
       // Start a new cycle
-      cycles.push({
-        id: crypto.randomUUID(),
+      rawCycles.push({
         startDate: currentDays[0].date,
         endDate: currentDays[currentDays.length - 1].date,
         days: currentDays,
@@ -60,11 +65,32 @@ function organizeDaysIntoCycles(days: CycleDay[]): Cycle[] {
   }
 
   // Push the last cycle
-  cycles.push({
-    id: crypto.randomUUID(),
+  rawCycles.push({
     startDate: currentDays[0].date,
     endDate: currentDays[currentDays.length - 1].date,
     days: currentDays,
+  });
+
+  // Match reconstructed cycles to existing ones by date overlap.
+  // If a new cycle's start date falls within an existing cycle's date range
+  // (or vice versa), reuse the existing cycle's ID.
+  const cycles: Cycle[] = rawCycles.map((raw) => {
+    const rawStart = new Date(raw.startDate).getTime();
+    const rawEnd = new Date(raw.endDate).getTime();
+
+    const match = existingCycles.find((existing) => {
+      const exStart = new Date(existing.startDate).getTime();
+      const exEnd = new Date(existing.endDate).getTime();
+      // Overlap: the ranges intersect
+      return rawStart <= exEnd && rawEnd >= exStart;
+    });
+
+    return {
+      id: match ? match.id : crypto.randomUUID(),
+      startDate: raw.startDate,
+      endDate: raw.endDate,
+      days: raw.days,
+    };
   });
 
   return cycles;
@@ -167,8 +193,8 @@ export default function Calendar() {
     }
     allDays.push(day);
 
-    // Re-organize into cycles
-    const newCycles = organizeDaysIntoCycles(allDays);
+    // Re-organize into cycles, preserving existing IDs where possible
+    const newCycles = organizeDaysIntoCycles(allDays, appData.cycles);
     const newData: AppData = {
       ...appData,
       cycles: newCycles,
@@ -198,8 +224,8 @@ export default function Calendar() {
       }
     }
 
-    // Re-organize into cycles
-    const newCycles = organizeDaysIntoCycles(allDays);
+    // Re-organize into cycles, preserving existing IDs where possible
+    const newCycles = organizeDaysIntoCycles(allDays, appData.cycles);
     const newData: AppData = {
       ...appData,
       cycles: newCycles,

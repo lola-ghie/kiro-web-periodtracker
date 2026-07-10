@@ -53,6 +53,11 @@ export function generatePDFReport(
     }
   };
 
+  // Calculate line height based on current font size (approximately fontSize * 0.5 for jsPDF)
+  const getLineHeight = (fontSize: number): number => {
+    return fontSize * 0.5;
+  };
+
   // Title
   doc.setFontSize(20);
   doc.setFont("helvetica", "bold");
@@ -72,7 +77,7 @@ export function generatePDFReport(
     "DISCLAIMER: This is not a diagnosis - consult a healthcare professional. This report is for informational purposes only and should be shared with your doctor for proper medical evaluation.";
   const disclaimerLines = doc.splitTextToSize(disclaimer, contentWidth);
   doc.text(disclaimerLines, margin, y);
-  y += disclaimerLines.length * 4 + 10;
+  y += disclaimerLines.length * getLineHeight(9) + 10;
   doc.setTextColor(0, 0, 0);
 
   // Cycle History Summary
@@ -172,7 +177,7 @@ export function generatePDFReport(
         contentWidth - 5
       );
       doc.text(descLines, margin + 5, y);
-      y += descLines.length * 4 + 4;
+      y += descLines.length * getLineHeight(10) + 4;
     }
     y += 5;
   }
@@ -208,7 +213,7 @@ export function generatePDFReport(
       doc.setFont("helvetica", "normal");
       const valueLines = doc.splitTextToSize(value, contentWidth - 5);
       doc.text(valueLines, margin + 5, y);
-      y += valueLines.length * 4 + 4;
+      y += valueLines.length * getLineHeight(10) + 4;
     }
     y += 5;
   }

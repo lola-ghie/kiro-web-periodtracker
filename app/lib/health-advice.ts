@@ -51,6 +51,16 @@ export const healthAdviceData: HealthAdviceEntry[] = [
     sourceUrl: "https://www.acog.org/womens-health/faqs/dysmenorrhea-painful-periods",
     lastReviewed: "2024-04-05",
   },
+  {
+    id: "nutrition-5",
+    title: "Healthy Diet and Menstrual Health",
+    content:
+      "A balanced diet with adequate fruits, vegetables, whole grains, and lean proteins supports overall reproductive health. WHO recommends limiting free sugars to less than 10% of total energy intake and reducing sodium to help manage bloating and fluid retention during the menstrual cycle.",
+    category: "nutrition",
+    sourceName: "WHO",
+    sourceUrl: "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+    lastReviewed: "2024-09-10",
+  },
 
   // Exercise
   {
@@ -83,6 +93,16 @@ export const healthAdviceData: HealthAdviceEntry[] = [
     sourceName: "ACOG",
     sourceUrl: "https://www.acog.org/womens-health/faqs/exercise-during-pregnancy",
     lastReviewed: "2024-01-10",
+  },
+  {
+    id: "exercise-5",
+    title: "WHO Physical Activity Recommendations for Women",
+    content:
+      "The WHO recommends adults aged 18-64 do at least 150-300 minutes of moderate-intensity aerobic physical activity per week. Regular physical activity helps regulate menstrual cycles, reduces period pain, and improves mood. Muscle-strengthening activities on 2 or more days per week provide additional health benefits.",
+    category: "exercise",
+    sourceName: "WHO",
+    sourceUrl: "https://www.who.int/news-room/fact-sheets/detail/physical-activity",
+    lastReviewed: "2024-10-05",
   },
   {
     id: "exercise-4",
@@ -179,6 +199,16 @@ export const healthAdviceData: HealthAdviceEntry[] = [
     sourceName: "NHS",
     sourceUrl: "https://www.nhs.uk/conditions/bleeding-between-periods/",
     lastReviewed: "2024-01-30",
+  },
+  {
+    id: "doctor-5",
+    title: "Adolescent Menstrual Health and When to Seek Care",
+    content:
+      "Adolescents who have not started menstruating by age 15, or who experience severe pain, very heavy bleeding, or cycles consistently outside 21-45 days should see a healthcare provider. Early evaluation can identify treatable conditions and support reproductive health.",
+    category: "when-to-see-doctor",
+    sourceName: "WHO",
+    sourceUrl: "https://www.who.int/news-room/fact-sheets/detail/adolescent-health",
+    lastReviewed: "2024-05-15",
   },
 ];
 
