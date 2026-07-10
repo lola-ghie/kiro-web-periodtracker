@@ -2,7 +2,7 @@
   "id": "FEAT-002",
   "type": "feat",
   "description": "Implement the calendar interface with period logging, cycle prediction display, and symptom tracking. This is the core user-facing feature where users log period start/end dates, flow intensity, and symptoms per day.",
-  "status": "in_progress",
+  "status": "completed",
   "steps": [
     "Create app/components/Calendar.tsx as a 'use client' component: monthly calendar grid showing days, navigation between months (prev/next), visual indicators for period days (color-coded by flow intensity), predicted period days shown in a visually distinct style (e.g., dashed border or lighter shade)",
     "Create app/components/DayModal.tsx as a 'use client' component: modal/dialog that opens when clicking a calendar day, allows user to mark as period day, select flow intensity (light/medium/heavy via radio buttons or segmented control), select symptoms from predefined list (cramps, mood changes, headache, bloating, fatigue) with checkboxes, add custom symptom via text input, save/delete day entry",
@@ -25,5 +25,5 @@
     "Run npm run build and confirm successful compilation"
   ],
   "blocked_reason": null,
-  "findings": ""
+  "findings": "Build passes cleanly with Next.js 16.2.4 Turbopack. The calendar component uses crypto.randomUUID() for cycle IDs. The organizeDaysIntoCycles helper reassembles all CycleDay entries into proper Cycle objects whenever days are added/removed, using a 2+ day gap heuristic for cycle boundaries. Predictions display up to 3 future cycles ahead based on average cycle length and average period duration."
 }
