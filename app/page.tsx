@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Navigation from "@/app/components/Navigation";
 import Calendar from "@/app/components/Calendar";
+import Dashboard from "@/app/components/Dashboard";
 import HealthAdvice from "@/app/components/HealthAdvice";
 import Reports from "@/app/components/Reports";
 
@@ -18,21 +19,7 @@ export default function Home() {
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 md:pb-6">
         {activeTab === "/" && <Calendar />}
 
-        {activeTab === "/dashboard" && (
-          <section aria-label="Dashboard">
-            <h1 className="text-2xl sm:text-3xl font-bold text-rose-700 dark:text-rose-300 mb-4">
-              Dashboard
-            </h1>
-            <p className="text-zinc-600 dark:text-zinc-400">
-              View your cycle trends, average lengths, and symptom patterns over time.
-            </p>
-            <div className="mt-6 p-8 rounded-2xl border border-rose-100 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-center">
-              <p className="text-zinc-500 dark:text-zinc-400">
-                Dashboard charts will appear here once you have logged cycle data.
-              </p>
-            </div>
-          </section>
-        )}
+        {activeTab === "/dashboard" && <Dashboard />}
 
         {activeTab === "/advice" && <HealthAdvice />}
 

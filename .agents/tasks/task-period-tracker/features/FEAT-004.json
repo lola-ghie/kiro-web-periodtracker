@@ -2,7 +2,7 @@
   "id": "FEAT-004",
   "type": "feat",
   "description": "Implement the long-term data visualization dashboard with charts showing cycle history, period duration, and symptom frequency over 3/6/12 month windows using chart.js and react-chartjs-2.",
-  "status": "pending",
+  "status": "in_progress",
   "steps": [
     "Create app/components/ChartWrapper.tsx as a 'use client' component that handles dynamic import of chart.js with react-chartjs-2 (chart.js requires client-side only rendering - use dynamic import or useEffect guard to avoid SSR issues). Register required Chart.js components (CategoryScale, LinearScale, PointElement, LineElement, BarElement, Title, Tooltip, Legend, ArcElement).",
     "Create app/dashboard/page.tsx as the dashboard page route. Include a time window selector (3 months, 6 months, 12 months) and display multiple chart sections. Use semantic HTML (<main>, <section> for each chart area, proper headings).",
