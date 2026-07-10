@@ -2,7 +2,7 @@
   "id": "FEAT-003",
   "type": "feat",
   "description": "Implement health advice page with pre-curated static content from trusted medical sources (WHO, Mayo Clinic, ACOG, NHS), irregularity detection alerts, guided questionnaire, and PDF report generation.",
-  "status": "pending",
+  "status": "in_progress",
   "steps": [
     "Create app/lib/health-advice.ts with static health advice data. Each entry must have: title, content summary, category (nutrition/exercise/pain-management/when-to-see-doctor), source name, source URL (real verifiable URLs from WHO/Mayo Clinic/ACOG/NHS), and lastReviewed date. Include at least 3-4 entries per category. Example sources: NHS menstrual cycle overview (https://www.nhs.uk/conditions/periods/), Mayo Clinic menstrual cycle (https://www.mayoclinic.org/healthy-lifestyle/womens-health/in-depth/menstrual-cycle/art-20047186), ACOG menstruation FAQ (https://www.acog.org/womens-health/faqs/your-changing-body-puberty-in-girls), WHO reproductive health (https://www.who.int/health-topics/sexual-and-reproductive-health-and-rights)",
     "Create app/health-advice/page.tsx as the health advice page route. Display advice cards organized by category using semantic HTML (<article> for each card, <section> for each category). Each card shows title, brief content, source name as a clickable link, and 'last reviewed' date. Use responsive grid (1 col mobile, 2 cols tablet, 3 cols desktop).",

@@ -3,6 +3,8 @@
 import { useState } from "react";
 import Navigation from "@/app/components/Navigation";
 import Calendar from "@/app/components/Calendar";
+import HealthAdvice from "@/app/components/HealthAdvice";
+import Reports from "@/app/components/Reports";
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState("/");
@@ -32,37 +34,9 @@ export default function Home() {
           </section>
         )}
 
-        {activeTab === "/advice" && (
-          <section aria-label="Health Advice">
-            <h1 className="text-2xl sm:text-3xl font-bold text-rose-700 dark:text-rose-300 mb-4">
-              Health Advice
-            </h1>
-            <p className="text-zinc-600 dark:text-zinc-400">
-              Evidence-based health information from trusted medical organizations.
-            </p>
-            <div className="mt-6 p-8 rounded-2xl border border-rose-100 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-center">
-              <p className="text-zinc-500 dark:text-zinc-400">
-                Curated health advice from WHO, Mayo Clinic, ACOG, and NHS will appear here.
-              </p>
-            </div>
-          </section>
-        )}
+        {activeTab === "/advice" && <HealthAdvice />}
 
-        {activeTab === "/reports" && (
-          <section aria-label="Reports">
-            <h1 className="text-2xl sm:text-3xl font-bold text-rose-700 dark:text-rose-300 mb-4">
-              Reports
-            </h1>
-            <p className="text-zinc-600 dark:text-zinc-400">
-              Generate and download PDF reports of your cycle history and health data.
-            </p>
-            <div className="mt-6 p-8 rounded-2xl border border-rose-100 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-center">
-              <p className="text-zinc-500 dark:text-zinc-400">
-                Report generation will be available once you have logged cycle data.
-              </p>
-            </div>
-          </section>
-        )}
+        {activeTab === "/reports" && <Reports />}
       </main>
 
       <footer className="hidden md:block border-t border-rose-100 dark:border-zinc-800 bg-white dark:bg-zinc-900">
