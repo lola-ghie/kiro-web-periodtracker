@@ -1,0 +1,34 @@
+{
+  "id": "FEAT-004",
+  "type": "feat",
+  "description": "Implement the long-term data visualization dashboard with charts showing cycle history, period duration, and symptom frequency over 3/6/12 month windows using chart.js and react-chartjs-2.",
+  "status": "completed",
+  "steps": [
+    "Create app/components/ChartWrapper.tsx as a 'use client' component that handles dynamic import of chart.js with react-chartjs-2 (chart.js requires client-side only rendering - use dynamic import or useEffect guard to avoid SSR issues). Register required Chart.js components (CategoryScale, LinearScale, PointElement, LineElement, BarElement, Title, Tooltip, Legend, ArcElement).",
+    "Create app/dashboard/page.tsx as the dashboard page route. Include a time window selector (3 months, 6 months, 12 months) and display multiple chart sections. Use semantic HTML (<main>, <section> for each chart area, proper headings).",
+    "Create app/components/CycleLengthChart.tsx: line chart showing cycle length over time for the selected window. X-axis: cycle number or month, Y-axis: days. Include a horizontal reference line at 28 days (average). Highlight irregular cycles (outside 21-35 day range) in a different color.",
+    "Create app/components/PeriodDurationChart.tsx: bar chart showing period duration (number of days) for each cycle in the selected window. Color-code bars if duration exceeds 7 days (irregularity indicator).",
+    "Create app/components/SymptomFrequencyChart.tsx: horizontal bar chart or doughnut/pie chart showing frequency of each symptom across all logged days in the selected window. Show top symptoms ranked by occurrence count.",
+    "Create app/components/FlowPatternChart.tsx: stacked bar chart showing flow intensity distribution (light/medium/heavy days) per cycle in the selected window.",
+    "Create app/lib/chart-utils.ts with data transformation functions: getCycleLengthData(cycles, months), getPeriodDurationData(cycles, months), getSymptomFrequencyData(cycles, months), getFlowPatternData(cycles, months). These transform raw cycle data into chart.js compatible datasets.",
+    "Add summary statistics above charts: average cycle length, average period duration, most common symptom, total cycles tracked. Display in a responsive grid of stat cards.",
+    "Ensure responsive layout: on mobile charts stack vertically full-width, on desktop display in a 2-column grid. Charts should resize with their containers."
+  ],
+  "acceptance_criteria": [
+    "npm run build succeeds with no errors",
+    "Dashboard page renders without SSR errors (chart.js is client-side only)",
+    "Time window selector filters data to 3/6/12 months",
+    "Cycle length line chart displays with reference line",
+    "Period duration bar chart displays with irregularity highlighting",
+    "Symptom frequency chart shows ranked symptoms",
+    "Flow pattern chart shows intensity distribution",
+    "Summary statistics display above charts",
+    "Charts are responsive and readable on mobile",
+    "All sections use semantic HTML elements"
+  ],
+  "verification": [
+    "Run npm run build and confirm successful compilation"
+  ],
+  "blocked_reason": null,
+  "findings": "chart.js context.parsed.y can be null in TypeScript strict mode - required null checks in tooltip callbacks. Used mounted state pattern (useState + useEffect) instead of next/dynamic for SSR avoidance - simpler and works well with Chart.js registration at module level. Build passes cleanly with Next.js 16.2.4 Turbopack."
+}

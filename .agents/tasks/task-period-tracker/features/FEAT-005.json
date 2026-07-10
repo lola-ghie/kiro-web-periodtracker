@@ -1,0 +1,22 @@
+{
+  "id": "FEAT-005",
+  "type": "fix",
+  "description": "Address post-implementation review issues: add WHO-sourced health advice, fix cycle ID instability, and fix PDF line-height drift.",
+  "status": "completed",
+  "steps": [
+    "Add 2-3 WHO-sourced health advice entries with real who.int URLs across categories in app/lib/health-advice.ts",
+    "Fix organizeDaysIntoCycles in Calendar.tsx to preserve existing cycle IDs when reconstructed cycles overlap with previous cycles",
+    "Fix PDF line-height calculation in report-generator.ts to scale based on current font size instead of hardcoded constant"
+  ],
+  "acceptance_criteria": [
+    "Health advice includes at least 2 entries sourced from WHO with real who.int URLs",
+    "Cycle IDs remain stable when cycle date ranges have not substantially changed",
+    "PDF line height scales with font size (approximately fontSize * 0.5 for jsPDF)",
+    "npm run build succeeds with no errors"
+  ],
+  "verification": [
+    "Run npm run build and confirm successful compilation"
+  ],
+  "blocked_reason": null,
+  "findings": "All three review issues fixed. WHO entries use real who.int fact-sheet URLs. Cycle ID stability uses date-range overlap matching to preserve existing IDs. PDF line height uses fontSize * 0.5 scaling factor. Build passes cleanly with Next.js 16.2.4 Turbopack."
+}
