@@ -2,7 +2,7 @@
   "id": "FEAT-002",
   "type": "feat",
   "description": "Implement the calendar interface with period logging, cycle prediction display, and symptom tracking. This is the core user-facing feature where users log period start/end dates, flow intensity, and symptoms per day.",
-  "status": "pending",
+  "status": "in_progress",
   "steps": [
     "Create app/components/Calendar.tsx as a 'use client' component: monthly calendar grid showing days, navigation between months (prev/next), visual indicators for period days (color-coded by flow intensity), predicted period days shown in a visually distinct style (e.g., dashed border or lighter shade)",
     "Create app/components/DayModal.tsx as a 'use client' component: modal/dialog that opens when clicking a calendar day, allows user to mark as period day, select flow intensity (light/medium/heavy via radio buttons or segmented control), select symptoms from predefined list (cramps, mood changes, headache, bloating, fatigue) with checkboxes, add custom symptom via text input, save/delete day entry",

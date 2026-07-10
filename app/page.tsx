@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Navigation from "@/app/components/Navigation";
+import Calendar from "@/app/components/Calendar";
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState("/");
@@ -13,21 +14,7 @@ export default function Home() {
       </header>
 
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 md:pb-6">
-        {activeTab === "/" && (
-          <section aria-label="Calendar">
-            <h1 className="text-2xl sm:text-3xl font-bold text-rose-700 dark:text-rose-300 mb-4">
-              Cycle Calendar
-            </h1>
-            <p className="text-zinc-600 dark:text-zinc-400">
-              Track your period days, flow intensity, and symptoms. Log at least 2 cycles to unlock predictions.
-            </p>
-            <div className="mt-6 p-8 rounded-2xl border border-rose-100 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-center">
-              <p className="text-zinc-500 dark:text-zinc-400">
-                Calendar view coming soon. Start logging your cycle data to see it here.
-              </p>
-            </div>
-          </section>
-        )}
+        {activeTab === "/" && <Calendar />}
 
         {activeTab === "/dashboard" && (
           <section aria-label="Dashboard">
